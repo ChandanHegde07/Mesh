@@ -161,6 +161,22 @@ Reproduced on Go 1.26 (module targets Go 1.22), macOS arm64:
 The route-recovery integration test waits on explicit conditions (peer removal, forwarder
 convergence) rather than fixed sleeps before sending recovery traffic.
 
+## Quality assurance
+
+The project treats testability as a feature: connection lifecycle, multi-hop delivery,
+failure recovery, topology generation, and protocol robustness are automated. Pull
+requests are checked by GitHub Actions for build, vet, test, and race-detector results.
+
+- [QA test plan](docs/qa/TEST_PLAN.md) — scope, risk analysis, quality gates, and commands
+- [Traceable test cases](docs/qa/TEST_CASES.md) — scenario-to-automation mapping
+- [Bug report template](docs/qa/BUG_REPORT_TEMPLATE.md) — reproducible defect reporting standard
+
+For a local pre-merge check, run:
+
+```sh
+go build ./... && go vet ./... && go test -race ./...
+```
+
 ## Known limitations
 
 - **Transport is loopback only in the benchmarks.** Results reflect local TCP and CPU scheduling, not
